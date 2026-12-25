@@ -1,0 +1,156 @@
+/* The wiki looks like the game: its pixel font, its paper, its colours (src/style.css). */
+@font-face { font-family: 'Jersey 10'; font-display: swap; src: url(font/latin.woff2) format('woff2'); }
+@font-face { font-family: 'Jersey 10'; font-display: swap; src: url(font/latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: DotGothic16; font-display: swap; size-adjust: 82%; src: url(font/japanese.woff2) format('woff2'); }
+:root {
+  --ink: #161c2e; --night: #222a42; --line: #3a4564; --light: #fff6dc; --soft: #b9bfd2; --gold: #ffe27a;
+  --paper: #eee1c6; --shade: #e0cfae; --text: #33253c; --dim: #6b5348; --blue: #2f7f8d; --red: #b93a40;
+  font: 400 21px/1.35 'Jersey 10', DotGothic16, monospace; color: var(--light); background: var(--ink);
+  scroll-behavior: smooth; scroll-padding-top: 24px;
+}
+@media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
+:lang(ja) { word-break: auto-phrase; line-break: strict; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; padding: 0; font-weight: 400; }
+ul, ol { list-style: none; }
+b { font-weight: 400; }
+img { image-rendering: pixelated; display: block; max-width: none; }
+a { color: var(--gold); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* The finished village, with the party on its road and the name over the dark trees */
+.top { position: relative; height: 584px; overflow: hidden; background: #49a4a4 url(img/village-0.webp) center top no-repeat; image-rendering: pixelated; border-bottom: 4px solid var(--gold); }
+.top h1 { position: absolute; left: 0; right: 0; top: 22px; text-align: center; font-size: 84px; line-height: 1; text-shadow: 0 4px var(--ink), 3px 0 var(--ink), -3px 0 var(--ink), 0 -3px var(--ink); }
+.top h1 span { color: var(--gold); }
+.party { position: absolute; left: 50%; top: 392px; transform: translateX(-50%); display: flex; align-items: flex-end; }
+.langs { position: absolute; z-index: 1; right: 16px; top: 16px; display: flex; gap: 4px; padding: 4px; background: var(--ink); }
+.langs a { padding: 6px 12px; color: var(--light); text-decoration: none; }
+.langs a[aria-current] { background: var(--gold); color: var(--ink); }
+
+.layout { max-width: 1240px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 40px; }
+.menu { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 40px 0; display: grid; gap: 2px; }
+.menu a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 4px 12px; color: var(--light); text-decoration: none; line-height: 1.1; }
+.menu a:hover { background: var(--night); color: var(--gold); }
+.icon { width: 26px; height: 26px; object-fit: contain; flex: none; }
+main { padding: 40px 0 80px; min-width: 0; }
+
+section + section { margin-top: 88px; }
+h2 { font-size: 46px; line-height: 1; color: var(--gold); padding-bottom: 12px; border-bottom: 4px solid var(--line); }
+section > h3 { font-size: 30px; line-height: 1.1; margin: 40px 0 14px; }
+.intro { max-width: 40em; margin: 16px 0 24px; font-size: 23px; color: var(--light); }
+.note { max-width: 40em; margin-top: 12px; color: var(--soft); }
+
+/* Paper: the frame is drawn like the one in the game, without stretching a picture over long texts */
+.paper { background: var(--paper); color: var(--text); padding: 20px 22px; border: 2px solid var(--ink); box-shadow: inset 0 0 0 3px var(--shade), 0 5px 0 #0c101c; }
+.paper a { color: var(--red); }
+.small { font-size: 19px; line-height: 1.25; color: var(--dim); }
+.facts { display: grid; gap: 10px; max-width: 44em; }
+.facts li { padding-left: 24px; position: relative; }
+.facts li::before { content: ''; position: absolute; left: 4px; top: .5em; width: 8px; height: 8px; background: var(--red); }
+.table + .paper, .scroll + .paper { margin-top: 20px; }
+
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+table.narrow { width: auto; }
+th, td { text-align: left; font-weight: 400; padding: 9px 20px 9px 12px; border-bottom: 2px solid var(--night); vertical-align: middle; }
+thead th { color: var(--soft); font-size: 19px; line-height: 1.1; border-color: var(--line); vertical-align: bottom; }
+tbody th { white-space: nowrap; }
+tbody th .icon { display: inline-block; vertical-align: middle; margin-right: 6px; }
+tbody tr:hover { background: var(--night); }
+.with { display: flex; align-items: center; gap: 10px; }
+.item { width: 48px; height: 48px; object-fit: contain; }
+.q { color: var(--q); }
+.gold { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; vertical-align: middle; }
+.gold .icon { width: 20px; height: 20px; }
+
+.jump { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 20px; }
+.hero { margin-bottom: 28px; scroll-margin-top: 24px; }
+.hero header { display: flex; align-items: flex-end; gap: 24px; }
+.hero .stand { flex: none; width: 200px; height: 196px; display: flex; align-items: flex-end; justify-content: center; }
+.hero h3 { font-size: 42px; line-height: 1; }
+.hero header > div:last-child { display: grid; gap: 4px; padding-bottom: 6px; }
+.role { color: var(--red); font-size: 24px; line-height: 1.1; }
+.how { color: var(--dim); }
+.hero dl { display: flex; flex-wrap: wrap; gap: 10px 30px; margin: 18px 0 22px; padding: 12px 14px; background: var(--shade); }
+.hero dl div { display: grid; grid-template-columns: 30px auto; column-gap: 8px; align-items: center; }
+.hero dl .icon { grid-row: span 2; }
+dt { font-size: 18px; line-height: 1; color: var(--dim); }
+dd { font-size: 25px; line-height: 1; }
+.two { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px 36px; }
+.over { font-size: 20px; color: var(--dim); margin-bottom: 10px; }
+.skills { display: grid; gap: 16px; }
+.skills + .over { margin-top: 26px; }
+.skills li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; }
+.skills img { width: 52px; height: 52px; }
+.skills h4 { font-size: 25px; line-height: 1.1; }
+.skills .small { margin-top: 3px; }
+.skins { display: flex; flex-wrap: wrap; gap: 14px 18px; }
+.skins li { display: grid; justify-items: center; align-content: end; text-align: center; max-width: 124px; font-size: 19px; line-height: 1.1; }
+.skins img { height: auto; margin-bottom: 6px; }
+.skins span { color: var(--dim); }
+
+.grid { display: grid; gap: 18px; }
+.four { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.two-up { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+.two-up h3 { font-size: 28px; line-height: 1.1; margin-bottom: 10px; }
+.two-up + .scroll { margin-top: 28px; }
+.tile h4 { font-size: 27px; line-height: 1.1; margin: 8px 0 4px; }
+.fan { display: flex; }
+.fan img { width: 34px; height: 48px; object-fit: cover; }
+
+.act { padding: 0 0 20px; margin-bottom: 24px; }
+.act::before { content: ''; display: block; height: 64px; margin: 3px 3px 16px; background: var(--ground) 0 0 / 64px 128px repeat-x; }
+.act h3 { font-size: 34px; line-height: 1; padding: 0 22px; }
+.act > .small { padding: 4px 22px 0; }
+.camp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, 280px); gap: 20px; padding: 18px 22px 0; }
+.foes { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; align-items: flex-end; gap: 24px 12px; }
+.foes .foe { flex: 0 0 170px; }
+.foes:has(> :nth-child(4):last-child) .foe { flex-basis: 40%; }
+.foe { text-align: center; }
+.foe .stand { min-height: 112px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 10px; }
+.foe h4 { font-size: 23px; line-height: 1.1; }
+.foe p { line-height: 1.2; }
+.boss { background: var(--shade); padding: 14px 12px; align-self: center; }
+.boss .stand { min-height: 180px; }
+.boss h4 { font-size: 29px; color: var(--red); }
+
+.sites { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.sites .stand { height: 150px; display: flex; align-items: flex-end; justify-content: center; gap: 12px; margin-bottom: 14px; }
+.sites .stand img { width: auto; height: auto; max-width: 42%; max-height: 150px; object-fit: contain; }
+.sites .stand i { font-style: normal; font-size: 30px; align-self: center; color: var(--dim); }
+.sites h3 { font-size: 28px; line-height: 1.1; }
+.sites .gold { margin-right: 10px; }
+.week { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 12px; }
+.week li { padding: 14px 10px; display: grid; justify-items: center; align-content: start; gap: 8px; text-align: center; line-height: 1.15; }
+.week b { color: var(--dim); }
+
+footer { border-top: 4px solid var(--line); padding: 40px 24px 56px; text-align: center; color: var(--soft); display: grid; gap: 16px; }
+.play { display: inline-block; padding: 12px 26px; background: var(--red); color: var(--light); font-size: 26px; text-decoration: none; box-shadow: 0 5px 0 #6d1d28; }
+.play:hover { background: #cc474d; }
+
+@media (max-width: 1180px) { .top h1 { left: 24px; text-align: left; font-size: 60px; top: 14px; } }
+@media (max-width: 760px) {
+  .top h1 { left: 0; text-align: center; font-size: clamp(38px, 11.5vw, 60px); top: 66px; }
+  .langs { left: 0; right: 0; top: 0; justify-content: center; }
+}
+@media (max-width: 900px) {
+  :root { scroll-padding-top: 72px; }
+  .layout { display: block; padding: 0 16px; }
+  .menu { z-index: 2; display: flex; overflow-x: auto; margin: 0 -16px; padding: 6px 10px; background: var(--ink); border-bottom: 2px solid var(--line); }
+  .menu a { flex: none; white-space: nowrap; gap: 8px; }
+  main { padding-top: 28px; }
+  section + section { margin-top: 64px; }
+  h2 { font-size: 38px; }
+  .two { grid-template-columns: minmax(0, 1fr); }
+  .hero { scroll-margin-top: 72px; }
+}
+@media (max-width: 560px) {
+  .paper { padding: 16px; }
+  .act { padding: 0 0 16px; }
+  .hero header { display: block; }
+  .hero .stand { margin: 0 auto 12px; }
+  .camp { grid-template-columns: minmax(0, 1fr); padding: 16px 12px 0; }
+  .foes .foe { flex: 0 0 calc(50% - 6px) !important; }
+  th, td { padding: 8px 14px 8px 6px; }
+}
